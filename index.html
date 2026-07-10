@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether — Premium Spatial Blog Platform</title>
+  <meta name="description" content="A next-generation reading platform featuring interactive scroll animations, fluid Apple-style card expansions, and immersive imagery.">
+  
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1" id="ambient-glow-1"></div>
+  <div class="ambient-glow glow-2" id="ambient-glow-2"></div>
+
+  <!-- Navigation Header -->
+  <header id="main-header" class="glass-element">
+    <div class="header-container">
+      <a href="#" class="logo" id="header-logo">
+        <span class="logo-dot"></span>
+        Aether
+      </a>
+      
+      <div class="header-controls">
+        <!-- Accessibility Text Size Controls -->
+        <div class="accessibility-controls" id="text-zoom-controls" aria-label="Text Zoom Controls">
+          <button id="zoom-out-btn" title="Decrease Text Size" class="control-btn" aria-label="Decrease text size">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="zoom-level" id="zoom-level-text">100%</span>
+          <button id="zoom-in-btn" title="Increase Text Size" class="control-btn" aria-label="Increase text size">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Content Container -->
+  <main id="main-content-scroll" class="scroll-container">
+    
+    <!-- Apple-style Hero Section with Zoom -->
+    <section id="hero-section">
+      <div class="hero-zoom-wrapper" id="hero-bg-wrapper">
+        <div class="hero-image" id="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge">Curated Spatial Design</span>
+        <h1 id="hero-title">Experience Stories in a New Dimension</h1>
+        <p id="hero-subtitle">Fluid transitions, interactive motion, and immersive reading designed around you.</p>
+        <div class="scroll-indicator" id="scroll-indicator-arrow">
+          <span class="scroll-text">Scroll to explore</span>
+          <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Grid Section -->
+    <section id="articles-section" class="content-wrapper">
+      <h2 class="section-title" id="stories-heading">Featured Stories</h2>
+      <div class="articles-grid" id="posts-container">
+        <!-- Javascript will inject the cards here -->
+      </div>
+    </section>
+    
+    <footer id="footer-section">
+      <div class="footer-signature glass-element">
+        <span class="signature-label">MADE BY</span>
+        <span class="signature-name">Madhur Mathur</span>
+        <a href="mailto:mathurmadhur8@gmail.com" class="signature-email">
+          <i class="fa-regular fa-envelope"></i> mathurmadhur8@gmail.com
+        </a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Aether Platform. Designed with Apple-inspired fluid motion.</p>
+    </footer>
+  </main>
+
+  <!-- Apple Card Expansion Modal (Full Screen Reader) -->
+  <div id="blog-reader" class="hidden-reader" aria-hidden="true" role="dialog">
+    <!-- Back Button -->
+    <button id="reader-close-btn" class="close-btn glass-element" aria-label="Close article">
+      <i class="fa-solid fa-xmark"></i> Close
+    </button>
+
+    <!-- Expanded Hero Area -->
+    <div class="reader-hero" id="reader-hero-bg">
+      <div class="reader-hero-image" id="reader-hero-img"></div>
+      <div class="reader-hero-overlay"></div>
+      <div class="reader-hero-meta">
+        <span class="reader-category" id="reader-cat">Design</span>
+        <h1 class="reader-title" id="reader-title-h1">The Era of Spatial Computing</h1>
+        <div class="reader-details">
+          <span id="reader-date">July 10, 2026</span>
+          <span class="bullet">&bull;</span>
+          <span id="reader-time">5 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Article Body -->
+    <article class="reader-content-body" id="reader-body-content">
+      <!-- Dynamic Article HTML content goes here -->
+    </article>
+
+    <!-- Reviews / Feedback Column -->
+    <section class="reviews-section" id="reader-reviews">
+      <div class="reviews-container">
+        <h3 class="reviews-title"><i class="fa-solid fa-comments"></i> Reader Reviews</h3>
+        
+        <!-- Review Submit Form -->
+        <form id="review-form" class="glass-element">
+          <h4>Share Your Feedback</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="review-name">Name</label>
+              <input type="text" id="review-name" required placeholder="Madhur Mathur">
+            </div>
+            <div class="form-group">
+              <label>Rating</label>
+              <div class="star-rating" id="review-stars-container">
+                <i class="fa-regular fa-star star-btn" data-value="1"></i>
+                <i class="fa-regular fa-star star-btn" data-value="2"></i>
+                <i class="fa-regular fa-star star-btn" data-value="3"></i>
+                <i class="fa-regular fa-star star-btn" data-value="4"></i>
+                <i class="fa-regular fa-star star-btn" data-value="5"></i>
+              </div>
+              <input type="hidden" id="review-rating-value" value="0">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="review-text">Review Details</label>
+            <textarea id="review-text" rows="4" required placeholder="Share your experience reading this article..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn" id="review-submit-btn">
+            <span>Submit Feedback</span> <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+
+        <!-- Active Reviews Container -->
+        <div class="reviews-list" id="reviews-list-container">
+          <!-- Javascript will inject dynamic reviews here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox Zoom Image Modal -->
+  <div id="image-lightbox" class="lightbox-overlay hidden" aria-hidden="true" role="dialog">
+    <div class="lightbox-content-wrapper">
+      <img id="lightbox-img" src="" alt="Zoomed view" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-close-btn" class="lightbox-close" aria-label="Close light box">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- macOS-style Proximity Dock Nav -->
+  <nav id="dock-container">
+    <div class="dock glass-element" id="dock">
+      <button class="dock-item active" data-category="all" id="dock-btn-all" aria-label="Show all categories">
+        <span class="dock-tooltip">All</span>
+        <i class="fa-solid fa-border-all"></i>
+      </button>
+      <button class="dock-item" data-category="Design" id="dock-btn-design" aria-label="Show Design category">
+        <span class="dock-tooltip">Design</span>
+        <i class="fa-solid fa-compass"></i>
+      </button>
+      <button class="dock-item" data-category="Development" id="dock-btn-dev" aria-label="Show Development category">
+        <span class="dock-tooltip">Code</span>
+        <i class="fa-solid fa-code"></i>
+      </button>
+      <button class="dock-item" data-category="Architecture" id="dock-btn-arch" aria-label="Show Architecture category">
+        <span class="dock-tooltip">Architecture</span>
+        <i class="fa-solid fa-server"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Project Entry Script -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
